@@ -1,11 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-image',
-  imports: [],
   templateUrl: './image.html',
-  styleUrl: './image.scss',
+  styleUrls: ['./image.scss']
 })
-export class Image {
-
+export class ImageComponent {
+  @Input() src = '';
+  @Input() alt = '';
 }

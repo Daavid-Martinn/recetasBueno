@@ -1,11 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-input',
-  imports: [],
   templateUrl: './input.html',
-  styleUrl: './input.scss',
+  styleUrls: ['./input.scss']
 })
-export class Input {
-
+export class InputComponent {
+  @Input() placeholder = '';
+  @Input() type = 'text';
+  @Input() model: string = '';
 }

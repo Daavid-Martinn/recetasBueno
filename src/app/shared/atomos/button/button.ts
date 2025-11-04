@@ -1,11 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-button',
-  imports: [],
   templateUrl: './button.html',
-  styleUrl: './button.scss',
+  styleUrls: ['./button.scss']
 })
-export class Button {
-
+export class ButtonComponent {
+  @Input() label = '';
+  @Input() type: 'button' | 'submit' = 'button';
+  @Input() colorClass = 'btn-primary';
 }

@@ -1,1 +1,11 @@
-<p>recetas-page works!</p>
+<div class="container mt-4">
+  <app-navbar></app-navbar>
+
+  <app-receta-form (recetaCreada)="agregarReceta($event)"></app-receta-form>
+
+  <app-recetas-list
+    [recetas]="recetas"
+    (borrarReceta)="eliminarReceta($event)"
+  ></app-recetas-list>
+</div>
+

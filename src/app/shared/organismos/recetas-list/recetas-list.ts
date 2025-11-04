@@ -1,11 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Receta } from '../../../core/models/receta.model';
 
 @Component({
   selector: 'app-recetas-list',
-  imports: [],
   templateUrl: './recetas-list.html',
-  styleUrl: './recetas-list.scss',
+  styleUrls: ['./recetas-list.scss']
 })
-export class RecetasList {
-
+export class RecetasListComponent {
+  @Input() recetas: Receta[] = [];
+  @Output() borrarReceta = new EventEmitter<number>();
 }
