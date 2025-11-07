@@ -1,11 +1,17 @@
-<div class="container mt-4">
-  <app-navbar></app-navbar>
+<div class="container py-4">
+  <h1 class="text-center mb-4">🍽️ Mis Recetas</h1>
 
+  <!-- Formulario -->
   <app-receta-form (recetaCreada)="agregarReceta($event)"></app-receta-form>
 
+  <hr class="my-4" />
+
+  <!-- Lista de recetas (por defecto + nuevas) -->
   <app-recetas-list
     [recetas]="recetas"
-    (borrarReceta)="eliminarReceta($event)"
-  ></app-recetas-list>
+    (borrarReceta)="eliminarReceta($event)">
+  </app-recetas-list>
 </div>
+
+
 

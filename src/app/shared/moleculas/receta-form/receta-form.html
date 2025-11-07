@@ -1,11 +1,17 @@
-<div class="card p-3 mb-4">
-  <h4 class="text-center mb-3">Agregar nueva receta</h4>
-  <input [(ngModel)]="titulo" placeholder="Título" class="form-control mb-2" />
-  <input [(ngModel)]="imagen" placeholder="URL de imagen" class="form-control mb-2" />
-  <textarea
-    [(ngModel)]="ingredientesTexto"
-    class="form-control mb-2"
-    placeholder="Ingredientes separados por comas"
-  ></textarea>
+<div class="card p-3 shadow-sm mb-4">
+  <h4 class="mb-3">Agregar nueva receta</h4>
+
+  <div class="mb-2">
+    <input [(ngModel)]="titulo" placeholder="Título" class="form-control" />
+  </div>
+
+  <div class="mb-2">
+    <input [(ngModel)]="imagen" placeholder="URL de la imagen" class="form-control" />
+  </div>
+
+  <div class="mb-3">
+    <textarea [(ngModel)]="ingredientesTexto" placeholder="Ingredientes separados por coma" class="form-control"></textarea>
+  </div>
+
   <button class="btn btn-success w-100" (click)="agregar()">Agregar receta</button>
 </div>

@@ -1,12 +1,12 @@
 <div class="card h-100 shadow-sm">
-  <app-image [src]="receta.imagen" [alt]="receta.titulo"></app-image>
+  <img [src]="receta.imagen" class="card-img-top" [alt]="receta.titulo" />
   <div class="card-body">
     <h5 class="card-title text-center">{{ receta.titulo }}</h5>
-    <ul class="list-group list-group-flush">
-      <li *ngFor="let ing of receta.ingredientes" class="list-group-item">{{ ing }}</li>
+    <ul class="list-group list-group-flush mb-3">
+      <li *ngFor="let ing of receta.ingredientes" class="list-group-item">
+        {{ ing }}
+      </li>
     </ul>
-    <div class="text-center mt-3">
-      <button class="btn btn-danger btn-sm" (click)="eliminar()">Eliminar</button>
-    </div>
+    <button class="btn btn-danger w-100" (click)="eliminar()">Eliminar</button>
   </div>
 </div>

@@ -1,9 +1,10 @@
 <div class="row">
-  <div class="col-md-3 col-sm-6 mb-4" *ngFor="let receta of recetas">
+  <div class="col-md-4 mb-4" *ngFor="let receta of recetas">
     <app-receta-card
       [receta]="receta"
-      (borrar)="borrarReceta.emit($event)"
-    ></app-receta-card>
+      (borrar)="borrarReceta.emit($event)">
+    </app-receta-card>
   </div>
 </div>
+
 

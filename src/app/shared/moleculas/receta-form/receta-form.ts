@@ -1,31 +1,38 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, Output, EventEmitter } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { Receta } from '../../../core/models/receta.model';
 
 @Component({
   selector: 'app-receta-form',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
   templateUrl: './receta-form.html',
-  styleUrls: ['./receta-form.scss']
 })
 export class RecetaFormComponent {
-  @Output() recetaCreada = new EventEmitter<Receta>();
-
   titulo = '';
   imagen = '';
   ingredientesTexto = '';
 
-  agregar() {
-    if (!this.titulo || !this.imagen || !this.ingredientesTexto) return;
+  @Output() recetaCreada = new EventEmitter<Receta>();
 
-    const nueva: Receta = {
+  agregar() {
+    if (!this.titulo || !this.ingredientesTexto) return;
+
+    const receta: Receta = {
       id: 0,
       titulo: this.titulo,
-      imagen: this.imagen,
-      ingredientes: this.ingredientesTexto.split(',').map(i => i.trim())
+      imagen: this.imagen || 'https://cdn.pixabay.com/photo/2014/12/21/23/28/recipe-575434_1280.png',
+      ingredientes: this.ingredientesTexto.split(',').map(i => i.trim()),
     };
 
-    this.recetaCreada.emit(nueva);
+    this.recetaCreada.emit(receta);
+
+    // Limpiar el formulario
     this.titulo = '';
     this.imagen = '';
     this.ingredientesTexto = '';
   }
 }
+
+

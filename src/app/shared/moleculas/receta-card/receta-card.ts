@@ -1,10 +1,12 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { Receta } from '../../../core/models/receta.model';
 
 @Component({
   selector: 'app-receta-card',
+  standalone: true,
+  imports: [CommonModule],
   templateUrl: './receta-card.html',
-  styleUrls: ['./receta-card.scss']
 })
 export class RecetaCardComponent {
   @Input() receta!: Receta;
