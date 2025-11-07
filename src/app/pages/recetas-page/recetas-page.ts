@@ -14,7 +14,7 @@ export class RecetasPageComponent {
   recetas: Receta[] = [];
 
   constructor() {
-    // ✅ Recetas que se muestran por defecto al iniciar
+    // Recetas que se muestran por defecto al iniciar
     this.recetas = [
       {
         id: 1,
