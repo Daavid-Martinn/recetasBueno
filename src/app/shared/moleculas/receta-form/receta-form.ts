@@ -19,11 +19,15 @@ export class RecetaFormComponent {
   agregar() {
     if (!this.titulo || !this.ingredientesTexto) return;
 
+    // AQUI ESTABA EL ERROR:
+    // Debemos añadir puntuacion y votos inicializados a 0
     const receta: Receta = {
-      id: 0,
+      id: 0, // El ID real lo pondrá MockAPI, pero el modelo pide número
       titulo: this.titulo,
       imagen: this.imagen || 'https://cdn.pixabay.com/photo/2014/12/21/23/28/recipe-575434_1280.png',
       ingredientes: this.ingredientesTexto.split(',').map(i => i.trim()),
+      puntuacion: 0, // <--- NUEVO: Inicializamos a 0
+      votos: 0       // <--- NUEVO: Inicializamos a 0
     };
 
     this.recetaCreada.emit(receta);

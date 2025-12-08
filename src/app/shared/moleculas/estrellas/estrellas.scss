@@ -1,0 +1,52 @@
+.cursor-pointer {
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.cursor-pointer:hover {
+  transform: scale(1.2); /* Efecto zoom al pasar el ratón */
+}
+
+/* FONDO OSCURO DETRÁS DEL MODAL */
+.modal-backdrop-custom {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6); /* Negro semitransparente */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999; /* Para que quede encima de todo */
+}
+
+/* LA TARJETA BLANCA DEL MODAL */
+.modal-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  min-width: 300px;
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* EL CÍRCULO CON LA NOTA */
+.circle-badge {
+  width: 60px;
+  height: 60px;
+  background-color: #ffc107; /* Amarillo */
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  margin: 0 auto; /* Centrado */
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
